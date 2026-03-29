@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Nikos Kerkyras</title>
+  <meta name="description" content="Portfolio and CV website of Nikos Kerkyras" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-soft: #101010;
+      --card: #151515;
+      --text: #ffffff;
+      --muted: #c7c7c7;
+      --accent: #ff003c;
+      --accent-dark: #d10032;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 12px 34px rgba(0,0,0,0.34);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .navbar {
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .navbar-brand {
+      color: var(--text) !important;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .navbar-brand span {
+      color: var(--accent);
+    }
+
+    .nav-link {
+      color: var(--text) !important;
+      font-weight: 500;
+      margin-left: 10px;
+      position: relative;
+      width: fit-content;
+    }
+
+    .nav-link::after {
+      content: '';
+      width: 0;
+      height: 3px;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      transition: 0.35s;
+      border-radius: 20px;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 130px;
+      background:
+        radial-gradient(circle at 82% 28%, rgba(255, 0, 60, 0.42), transparent 20%),
+        radial-gradient(circle at 15% 80%, rgba(255, 0, 60, 0.24), transparent 18%),
+        var(--bg);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span,
+    .section-title h2 span,
+    .stat-number,
+    .tab-link.active {
+      color: var(--accent);
+    }
+
+    .hero h2 {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-main:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-custom {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-outline-custom:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: min(430px, 100%);
+      margin-left: auto;
+    }
+
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,0,60,0.42), rgba(255,0,60,0.12));
+      filter: blur(8px);
+      z-index: 0;
+    }
+
+    .hero-image-card {
+      position: relative;
+      min-height: 500px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #1b1b1b, #111111);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .hero-image-card::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 0, 60, 0.40);
+      border-radius: 50%;
+      top: 45px;
+      filter: blur(70px);
+    }
+
+    .profile-placeholder {
+      position: relative;
+      z-index: 2;
+      width: 78%;
+      aspect-ratio: 1 / 1.2;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      color: white;
+      margin-bottom: 0;
+      overflow: hidden;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-title p,
+    .about-text p,
+    .resume-card p,
+    .project-card p,
+    .contact-card p,
+    .skill-box p {
+      color: var(--muted);
+    }
+
+    .about-image {
+      min-height: 460px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #1a1a1a, #111111);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text h3 {
+      font-size: 1.9rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .mini-tabs {
+      display: flex;
+      gap: 28px;
+      margin: 28px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-link {
+      font-weight: 600;
+      color: #bdbdbd;
+      position: relative;
+      cursor: default;
+    }
+
+    .tab-link::after {
+      content: '';
+      width: 50%;
+      height: 3px;
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      background: var(--accent);
+      border-radius: 20px;
+    }
+
+    .tab-link:not(.active)::after {
+      display: none;
+    }
+
+    .about-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .about-list li {
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+
+    .about-list strong {
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .skill-box,
+    .resume-card,
+    .project-card,
+    .contact-card,
+    .service-card,
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      height: 100%;
+      transition: 0.35s;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-box:hover,
+    .resume-card:hover,
+    .project-card:hover,
+    .contact-card:hover,
+    .service-card:hover,
+    .stat-box:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,0,60,0.45);
+      background: #1f1115;
+    }
+
+    .service-icon,
+    .project-icon,
+    .skill-icon {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .progress {
+      height: 9px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      background: var(--accent);
+    }
+
+    .resume-label,
+    .project-label {
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .project-card .project-links {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      margin: 6px 6px 0 0;
+    }
+
+    .contact-card a,
+    footer a {
+      color: var(--muted);
+    }
+
+    .contact-card a:hover,
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    .form-control {
+      background: #0f0f0f;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+
+    .form-control:focus {
+      background: #111;
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: none;
+    }
+
+    .form-control::placeholder {
+      color: #8f8f8f;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      padding: 24px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    @media (max-width: 991px) {
+      .hero {
+        padding-top: 140px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .social-links,
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-image-wrap {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .hero-image-card {
+        min-height: 400px;
+      }
+
+      .profile-placeholder {
+        font-size: 5rem;
+      }
+
+      .navbar-brand {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">My <span>Portfolio.</span></a>
+      <button class="navbar-toggler text-white border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list fs-1 text-white"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">My Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 hero-content">
+          <p class="hero-subtitle">Undergraduate Student</p>
+          <h1>Hi, I'm <span>Nikos Kerkyras</span><br>from Greece</h1>
+          <h2>3rd-year undergraduate student in Information and Communication Systems Engineering</h2>
+          <p>
+            I am currently studying Information and Communication Systems Engineering at the University of the Aegean. I am especially interested in web development, digital systems, and creating projects that combine functionality, usability, and a professional look.
+          </p>
+          <div class="hero-actions d-flex flex-wrap gap-3">
+            <a href="#projects" class="btn btn-main">See Portfolio</a>
+            <a href="#contact" class="btn btn-outline-custom">Contact Me</a>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/Corfuras" target="_blank"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/nikos-kerkyras-4ab324387?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="bi bi-linkedin"></i></a>
+            <a href="mailto:icsd23079@aegean.gr"><i class="bi bi-envelope"></i></a>
+            <a href="https://www.instagram.com/nickerkyras?igsh=MXFiZjAyeGF2ZzMxaw==" target="_blank"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-image-wrap">
+            <div class="hero-image-card">
+              <div class="profile-placeholder">
+                <i class="bi bi-person"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="about-image">
+            <i class="bi bi-person-workspace"></i>
+          </div>
+        </div>
+        <div class="col-lg-7 about-text">
+          <div class="section-title text-start mb-4">
+            <h2>About <span>Me</span></h2>
+          </div>
+          <h3>Aspiring Information and Communication Systems Engineer</h3>
+          <p>
+            I am an undergraduate student at the University of the Aegean in the Department of Information and Communication Systems Engineering. Through my studies, I have developed a strong interest in web technologies, modern digital systems, and solving problems through practical work. I am always looking for ways to improve my technical skills, gain hands-on experience, and build a strong foundation for future opportunities.
+          </p>
+
+          <div class="mini-tabs">
+            <span class="tab-link active">Skills</span>
+            <span class="tab-link">Experience</span>
+            <span class="tab-link">Education</span>
+          </div>
+
+          <ul class="about-list">
+            <li><strong>Technical Focus</strong>Web development, digital systems, and academic projects with a modern and practical approach.</li>
+            <li><strong>Current Stage</strong>Improving my skills through university work, personal study, and hands-on project development.</li>
+            <li><strong>Education</strong>University of the Aegean — Department of Information and Communication Systems Engineering, 3rd Year.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0" id="services">
+    <div class="container">
+      <div class="section-title text-start mb-5">
+        <h2>My <span>Services</span></h2>
+        <p>Core areas of interest and practice, presented in a modern portfolio style.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-code-slash"></i></div>
+            <h4>Web Design</h4>
+            <p>Designing clean and responsive website layouts using HTML, CSS, and Bootstrap.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-window-stack"></i></div>
+            <h4>Front-End Development</h4>
+            <p>Building user-friendly interfaces with a focus on structure, responsiveness, and simplicity.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-icon"><i class="bi bi-laptop"></i></div>
+            <h4>Academic Projects</h4>
+            <p>Working on university projects and assignments that help me apply technical knowledge in practice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0" id="skills">
+    <div class="container">
+      <div class="section-title text-start mb-5">
+        <h2>My <span>Skills</span></h2>
+        <p>A selection of technical and personal skills that support both academic and practical work.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-filetype-html"></i></div>
+            <h4>HTML</h4>
+            <p>Strong understanding of semantic structure and clean page layout.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-filetype-css"></i></div>
+            <h4>CSS</h4>
+            <p>Ability to create responsive, modern, and visually organized interfaces.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-bootstrap"></i></div>
+            <h4>Bootstrap</h4>
+            <p>Comfortable using Bootstrap components and grid systems for responsive design.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-filetype-js"></i></div>
+            <h4>JavaScript</h4>
+            <p>Basic to intermediate knowledge for adding interactivity to web pages.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-people"></i></div>
+            <h4>Teamwork</h4>
+            <p>Effective collaboration in academic environments and team-based assignments.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-lightbulb"></i></div>
+            <h4>Problem Solving</h4>
+            <p>Analytical approach to solving technical and project-related challenges.</p>
+            
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 mt-1">
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-filetype-c"></i></div>
+            <h4 style="color: var(--accent);">C</h4>
+            <p>Foundational programming knowledge developed through academic coursework.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-filetype-py"></i></div>
+            <h4>Python</h4>
+            <p>Experience with core programming concepts and problem-solving practice.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-chat-dots"></i></div>
+            <h4>Communication</h4>
+            <p>Clear communication of ideas in academic work, collaboration, and presentations.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-arrow-repeat"></i></div>
+            <h4>Adaptability</h4>
+            <p>Willingness to learn new tools and adjust quickly to different project requirements.</p>
+            
+          </div>
+        </div>
+              <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-shield-check"></i></div>
+            <h4>Security</h4>
+            <p>A growing interest in system security, secure practices, and the protection of digital environments.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-bullseye"></i></div>
+            <h4>Attention to Detail</h4>
+            <p>Careful with details, clean execution, and maintaining a high standard in every project.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="skill-box">
+            <div class="skill-icon"><i class="bi bi-sliders"></i></div>
+            <h4>Functionality-Driven Design</h4>
+            <p>Focused on building solutions that are practical, easy to use, and visually well-structured.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0" id="resume">
+    <div class="container">
+      <div class="section-title text-start mb-5">
+        <h2>My <span>Resume</span></h2>
+        <p>A concise CV section presenting education, current experience, certifications, and activities.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="resume-card">
+            <span class="resume-label">Education</span>
+            <h4>University of the Aegean — Department of Information and Communication Systems Engineering</h4>
+            <p>3rd-year Undergraduate Student</p>
+            <p>Currently studying topics related to programming, information systems, digital technologies, and communication systems.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="resume-card">
+            <span class="resume-label">Experience</span>
+            <h4>Academic and Personal Project Development</h4>
+            <p>Ongoing</p>
+            <p>Working on personal and university-based projects to improve my technical knowledge, design skills, and practical experience.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="resume-card">
+            <span class="resume-label">Certification</span>
+            <h4>Digital Innovation and Entrepreneurship Programme</h4>
+            <p>DIGIMPACT.EU — Completed on December 23, 2025</p>
+            <p>Completed a 50-hour programme focused on innovation, entrepreneurship, digital transformation, business development, design thinking, and digital business models.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="resume-card">
+            <span class="resume-label">Activity</span>
+            <h4>Academic Development and Technology Exploration</h4>
+            <p>Current Activity</p>
+            <p>Focused on my studies while continuing to build my technical background and explore areas such as web development, digital systems, and practical technology projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0" id="projects">
+    <div class="container">
+      <div class="section-title text-start mb-5">
+        <h2>My <span>Work</span></h2>
+        <p>Featured academic and personal work, including innovation concepts and front-end development projects.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-icon"><i class="bi bi-window"></i></div>
+            <span class="project-label">Project 01</span>
+            <h4>PastLens</h4>
+            <p>An entrepreneurship project concept developed for the course Digital Innovation and Entrepreneurship. PastLens is an AR + AI business idea centered on cultural tourism, designed to reimagine how users experience landmarks, museums, and cultural objects through interactive, location-based learning. It represents a startup concept and not a fully functional application.</p>
+            <div>
+              <span class="tag">AR</span>
+              <span class="tag">AI</span>
+              <span class="tag">Tourism Tech</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-outline-custom btn-sm">Case Study</a>
+              <a href="#" class="btn btn-main btn-sm">Course Project</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-icon"><i class="bi bi-laptop"></i></div>
+            <span class="project-label">Project 02</span>
+            <h4>Portfolio Website</h4>
+            <p>A personal portfolio and CV website built with HTML, CSS, and Bootstrap. It is designed to present my academic profile, technical skills, contact details, and selected work in a modern, responsive, and professional way, ready for deployment on GitHub Pages.</p>
+            <div>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-outline-custom btn-sm">GitHub Pages</a>
+              <a href="#" class="btn btn-main btn-sm">Portfolio</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-icon"><i class="bi bi-kanban"></i></div>
+            <span class="project-label">Project 03</span>
+            <h4>Numerous Academic Projects</h4>
+            <p>Various projects and coursework completed during my studies at the university, covering programming, web development, digital systems, and other technical subjects that helped me strengthen both theoretical understanding and practical skills.</p>
+            <div>
+              <span class="tag">University Work</span>
+              <span class="tag">Programming</span>
+              <span class="tag">Technical Practice</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="btn btn-outline-custom btn-sm">Academic Work</a>
+              <a href="#" class="btn btn-main btn-sm">More Soon</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-box">
+            <div class="stat-number">3rd</div>
+            <p class="mb-0">Year of Study</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-box">
+            <div class="stat-number">ICT</div>
+            <p class="mb-0">Field of Study</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-box">
+            <div class="stat-number">ICSD</div>
+            <p class="mb-0">Department</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-box">
+            <div class="stat-number">Growing</div>
+            <p class="mb-0">Learning Mindset</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding pt-0" id="contact">
+    <div class="container">
+      <div class="section-title text-start mb-5">
+        <h2>Contact <span>Me</span></h2>
+        <p>Current contact details are included below. Social links can be updated later.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="contact-card h-100">
+            <h4 class="mb-4">Contact Information</h4>
+            <p><i class="bi bi-envelope me-2"></i><a href="mailto:icsd23079@aegean.gr">icsd23079@aegean.gr</a></p>
+            <p><i class="bi bi-telephone me-2"></i><a href="tel:+306908766736">+306908766736</a></p>
+            <p><i class="bi bi-geo-alt me-2"></i>Greece</p>
+            <p><i class="bi bi-linkedin me-2"></i><a href="https://www.linkedin.com/in/nikos-kerkyras-4ab324387?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">linkedin.com/in/nikos-kerkyras-4ab324387</a></p>
+            <p><i class="bi bi-github me-2"></i><a href="https://github.com/Corfuras" target="_blank">github.com/Corfuras</a></p>
+            <div class="social-links mt-4">
+              <a href="https://github.com/Corfuras" target="_blank"><i class="bi bi-github"></i></a>
+              <a href="https://www.linkedin.com/in/nikos-kerkyras-4ab324387?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.instagram.com/nickerkyras?igsh=MXFiZjAyeGF2ZzMxaw==" target="_blank"><i class="bi bi-instagram"></i></a>
+              <a href="mailto:icsd23079@aegean.gr"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="contact-card">
+            <h4 class="mb-4">Send Message</h4>
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <input type="text" class="form-control" placeholder="Your Name" />
+                </div>
+                <div class="col-md-6">
+                  <input type="email" class="form-control" placeholder="Your Email" />
+                </div>
+                <div class="col-12">
+                  <input type="text" class="form-control" placeholder="Subject" />
+                </div>
+                <div class="col-12">
+                  <textarea rows="6" class="form-control" placeholder="Your Message"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-main">Submit</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container text-center">
+      <p class="mb-1">© 2026 Nikos Kerkyras. All Rights Reserved.</p>
+      <small>Made with HTML, CSS, Bootstrap and GitHub Pages.</small>
+      <br>
+      <small>Design inspired by <a href="https://youtu.be/-u3vE84Wo_U?si=84pWA0XkPtX6N-mC" target="_blank">a YouTube tutorial</a> and adapted for educational purposes.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let links = document.querySelectorAll('a[href^="#"]');
+
+    links.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        let id = this.getAttribute('href');
+        if (id.length > 1) {
+          let section = document.querySelector(id);
+          if (section) {
+            e.preventDefault();
+            section.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
